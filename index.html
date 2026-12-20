@@ -7,20 +7,36 @@
 <meta name="description" content="Zyntax membangun software kustom dan sistem AI untuk bisnis di Indonesia.">
 <meta name="google-site-verification" content="2ikZxeI1RAyq6854-3GUiXAtQdYpfQ1Dmp3h3Jpp_wo" />
 <link rel="icon" href="logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3-latin.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="google-site-verification" content="2ikZxeI1RAyq6854-3GUiXAtQdYpfQ1Dmp3h3Jpp_wo" />
 <style>
+@font-face{
+  font-family:'Space Grotesk';
+  src:url('fonts/space-grotesk-latin.woff2') format('woff2');
+  font-style:normal;
+  font-weight:300 700;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Source Sans 3';
+  src:url('fonts/source-sans-3-latin.woff2') format('woff2');
+  font-style:normal;
+  font-weight:200 900;
+  font-display:swap;
+}
 :root{--bg:#000;--fg:#fff;--mut:#a9a4b3;--pur:#8227ff;--pur2:#b385ff;--line:#26202e;--panel:#0d0b11;
---disp:'Michroma','Eurostile','Arial Black',sans-serif;--body:'Manrope','Segoe UI',system-ui,sans-serif}
+--disp:'Space Grotesk','Segoe UI',system-ui,sans-serif;--body:'Source Sans 3','Segoe UI',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--fg);font:400 1.0625rem/1.65 var(--body);min-height:100vh;display:flex;flex-direction:column}
+button{font-family:inherit}
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--pur2);outline-offset:3px}
-h1,h2,h3{font-family:var(--disp);font-weight:400;line-height:1.15}
-h1{font-size:clamp(2rem,5.2vw,3.9rem)}
-h2{font-size:clamp(1.5rem,3.2vw,2.3rem);margin-bottom:1rem}
+h1,h2,h3{font-family:var(--disp);font-weight:600;line-height:1.15}
+h1,h2{text-wrap:balance}
+h1{font-size:clamp(2rem,5.2vw,3.9rem);font-weight:700;letter-spacing:-.035em}
+h2{font-size:clamp(1.5rem,3.2vw,2.3rem);letter-spacing:-.025em;margin-bottom:1rem}
 h3{font-size:1.05rem;margin-bottom:.5rem}
 p{max-width:62ch;color:var(--mut)}
 .wrap{width:min(1120px,92%);margin:0 auto}
@@ -28,8 +44,8 @@ p{max-width:62ch;color:var(--mut)}
 /* navbar */
 header{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
-.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--disp);font-size:1.15rem}
-.brand b{color:var(--pur);font-weight:400}
+.brand{display:flex;align-items:center;gap:.7rem;font-family:var(--disp);font-weight:600;font-size:1.15rem}
+.brand b{color:var(--pur);font-weight:inherit}
 .mark{width:46px;height:46px;overflow:hidden;position:relative;flex:none}
 .mark img{position:absolute;width:96px;max-width:none;left:-25px;top:-15px}
 nav ul{display:flex;gap:.4rem;list-style:none}
@@ -81,7 +97,7 @@ nav a.on{color:var(--fg);background:var(--pur)}
 .val{padding:1.2rem 0;border-top:1px solid var(--line)}
 .num{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2rem!important}
 .num div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:1.3rem}
-.num strong{font-family:var(--disp);font-size:1.6rem;color:var(--pur2);font-weight:400;display:block}
+.num strong{font-family:var(--disp);font-size:1.6rem;color:var(--pur2);font-weight:600;font-variant-numeric:tabular-nums;display:block}
 
 /* contact */
 form{display:grid;gap:1rem}
@@ -96,11 +112,13 @@ textarea{min-height:130px;resize:vertical}
 footer{border-top:1px solid var(--line);padding:1.8rem 0;font-size:.9rem;color:var(--mut)}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
-@media(max-width:860px){
+@media(max-width:960px){
 .burger{display:block}
 nav{position:absolute;top:68px;left:0;right:0;background:#000;border-bottom:1px solid var(--line);display:none;padding:.6rem 4%}
 nav.open{display:block}
 nav ul{flex-direction:column}
+}
+@media(max-width:860px){
 .hero,.split,.item{grid-template-columns:1fr}
 .hero{gap:2rem}
 .art{max-width:300px;order:-1}
@@ -112,8 +130,8 @@ nav ul{flex-direction:column}
 /* welcome */
 #welcome{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;cursor:pointer;animation:wipe 5.2s 2.4s cubic-bezier(.7,0,.3,1) forwards}
 #welcome.done{display:none}
-.wm{font-family:var(--disp);font-size:clamp(1.8rem,6vw,3rem);text-align:center;animation:fade 2.8s .25s both}
-.wm b{color:var(--pur);font-weight:400}
+.wm{font-family:var(--disp);font-weight:600;font-size:clamp(1.8rem,6vw,3rem);text-align:center;animation:fade 2.8s .25s both}
+.wm b{color:var(--pur);font-weight:inherit}
 .wm small{display:block;font:500 .85rem var(--body);color:var(--mut);margin-top:.7rem;letter-spacing:.08em}
 #welcome .z{position:absolute;top:50%;left:-20%;width:160px;height:160px;overflow:hidden;transform:translate(-50%,-50%);filter:drop-shadow(0 0 22px var(--pur));animation:sweep 5.2s 2.4s cubic-bezier(.7,0,.3,1) forwards}
 #welcome .z img{position:absolute;width:334px;max-width:none;left:-87px;top:-52px}
@@ -186,7 +204,7 @@ nav a{padding:.5rem .7rem}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
 .pstack{margin-top:1rem;padding-top:.9rem;border-top:1px solid var(--line)}.pstack-t{display:block;font-size:.82rem;color:var(--mut);margin-bottom:.55rem}.pstack ul{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem}.pstack li{display:inline-flex;align-items:center;gap:.45rem;border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem .25rem .3rem;font-size:.84rem;color:var(--fg);background:var(--bg)}.pstack li i{width:24px;height:24px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none}.pstack li img{width:15px;height:15px;object-fit:contain}
 .team-card{display:grid;grid-template-columns:auto 1fr;gap:3rem;align-items:center;margin-top:2.2rem;border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:2.2rem}.team-left{display:flex;flex-direction:column;align-items:center;gap:1.2rem}.team-photo{width:240px;height:240px;border-radius:50%;object-fit:cover;border:3px solid var(--pur);display:block;background:var(--bg)}.team-soc{display:flex;gap:.6rem}.team-soc a{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;display:grid;place-items:center;color:var(--fg);transition:.2s}.team-soc a:hover{background:var(--pur);border-color:var(--pur);color:#fff;transform:translateY(-3px)}.team-soc svg{width:22px;height:22px;fill:currentColor}.team-role{display:inline-block;margin:.3rem 0 1rem;padding:.25rem .8rem;border:1px solid var(--pur);border-radius:999px;font-size:.85rem;color:var(--pur2)}.team-info h3{font-size:1.5rem;margin:0}.team-info p{max-width:52ch}@media(max-width:700px){.team-card{grid-template-columns:1fr;gap:1.6rem;padding:1.5rem;text-align:center}.team-info p{margin:0 auto}.team-photo{width:190px;height:190px}}
-@media(max-width:1080px) and (min-width:861px){nav a{padding:.5rem .5rem;font-size:.88rem}}
+@media(max-width:1080px) and (min-width:961px){nav a{padding:.5rem .5rem;font-size:.88rem}}
 
 /* Added project cards and gentle motion */
 .view.on>.wrap{animation:in .9s cubic-bezier(.22,.7,.2,1)}
@@ -383,7 +401,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
       <div><h3>2026</h3><p>Melayani klien lintas industri dengan tim lebih dari 20 orang.</p></div>
     </div>
     <div class="split mid">
-      <svg class="pic" viewBox="0 0 400 260" role="img" aria-label="Alur dari ide ke kode ke rilis"><g fill="#0d0b11" stroke="#8227ff" stroke-width="2"><rect x="20" y="100" width="90" height="60" rx="10"/><rect x="155" y="100" width="90" height="60" rx="10"/><rect x="290" y="100" width="90" height="60" rx="10"/></g><g fill="#fff" font-family="Manrope,sans-serif" font-size="16" text-anchor="middle"><text x="65" y="136">Ide</text><text x="200" y="136">Kode</text><text x="335" y="136">Rilis</text></g><path d="M110 130h45M245 130h45" stroke="#b385ff" stroke-width="2"/><circle r="6" fill="#b385ff"><animateMotion dur="3s" repeatCount="indefinite" path="M65 130H335"/></circle></svg>
+      <svg class="pic" viewBox="0 0 400 260" role="img" aria-label="Alur dari ide ke kode ke rilis"><g fill="#0d0b11" stroke="#8227ff" stroke-width="2"><rect x="20" y="100" width="90" height="60" rx="10"/><rect x="155" y="100" width="90" height="60" rx="10"/><rect x="290" y="100" width="90" height="60" rx="10"/></g><g fill="#fff" font-size="16" text-anchor="middle"><text x="65" y="136">Ide</text><text x="200" y="136">Kode</text><text x="335" y="136">Rilis</text></g><path d="M110 130h45M245 130h45" stroke="#b385ff" stroke-width="2"/><circle r="6" fill="#b385ff"><animateMotion dur="3s" repeatCount="indefinite" path="M65 130H335"/></circle></svg>
       <div><h3>Ruang kerja yang terbuka</h3><p>Klien bergabung di kanal chat bersama tim kami, melihat papan tugas, dan menerima demo rutin. Tidak ada proses yang tersembunyi.</p>
       <div class="row"><a class="btn fill" href="#kontak">Bertemu tim kami</a></div></div>
     </div>
