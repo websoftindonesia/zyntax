@@ -114,7 +114,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
 
 @media(max-width:960px){
 .burger{display:block}
-nav{position:absolute;top:68px;left:0;right:0;background:#000;border-bottom:1px solid var(--line);display:none;padding:.6rem 4%}
+nav{position:absolute;top:68px;left:0;right:0;background:#000;border-bottom:1px solid var(--line);display:none;padding:.6rem 4%;max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto}
 nav.open{display:block}
 nav ul{flex-direction:column}
 }
@@ -199,6 +199,21 @@ header .bar{animation:none!important;transform:none!important}svg .bar{transform
 .tech-stack{align-items:center}.stack .tech-logo{display:inline-flex;align-items:center;gap:.5rem;min-height:62px;padding:.6rem 1rem;font-size:.96rem;background:var(--panel);border-color:var(--line);color:var(--fg);white-space:nowrap}.tech-logo img,.tech-logo svg{width:42px;height:42px;object-fit:contain;flex:none}.tech-logo svg{fill:currentColor}.stack .cloud-logos{gap:.35rem}.cloud-logos img{width:38px;height:38px}@media(max-width:520px){.stack .tech-logo{font-size:.82rem;min-height:56px;padding:.45rem .7rem;gap:.4rem}.tech-logo img,.tech-logo svg{width:32px;height:32px}}
 
 nav a{padding:.5rem .7rem}
+.stack-more{display:inline-flex;align-items:center;gap:.4rem;color:var(--pur2);font-weight:600}
+.stack-more:hover{text-decoration:underline}
+
+/* Stack */
+#stack-filters button{min-height:44px}
+#stack-filters button:hover:not(.on){color:var(--fg)}
+.stack-groups{margin-top:2rem!important}
+.stack-group{padding:1.8rem 0 2.2rem;border-top:1px solid var(--line)}
+.stack-group h3{margin-bottom:.35rem;font-size:clamp(1.3rem,2.5vw,1.75rem);letter-spacing:-.025em}
+.stack-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17.5rem),1fr));gap:.85rem;list-style:none;margin-top:1.15rem}
+.stack-tools li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;gap:.85rem;padding:1rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.stack-tools img{width:44px;height:44px;object-fit:contain;padding:7px;border-radius:9px;background:#fff}
+.stack-tools img.stack-logo-dark{background:#17212d}
+.stack-tools h4{font-family:var(--disp);font-size:1.05rem;font-weight:600;line-height:1.3}
+.stack-tools p{margin-top:.32rem;font-size:.96rem;line-height:1.5}
 .testimonial-by{display:flex;align-items:center;gap:.8rem}.testimonial-by .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--pur);background:var(--panel)}.testimonial-by strong{display:block;color:var(--fg);font-size:.95rem;font-weight:700}.testimonial-by span{font-size:.82rem;color:var(--mut)}
 .partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}.partner-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}.partner-card:hover{transform:translateY(-4px);border-color:var(--pur)}.plogo{display:grid;place-items:center;height:130px;padding:1.2rem 1.6rem;background:#fff;border-bottom:1px solid var(--line)}.plogo img{height:76px;width:auto;max-width:100%;object-fit:contain}.plogo b{font:700 1.3rem var(--body);color:#17121f;text-align:center}.pbody{padding:1.1rem 1.2rem 1.3rem}.pbody h3{margin-bottom:.4rem}.pbody p{font-size:.94rem}.pbody a{color:var(--pur2);text-decoration:underline;font-size:.88rem;display:inline-block;margin-top:.6rem}@media(max-width:800px){.partner-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.partner-grid{grid-template-columns:1fr}}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
@@ -245,6 +260,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
         <li><a href="#beranda" data-v="beranda">Beranda</a></li>
         <li><a href="#layanan" data-v="layanan">Layanan</a></li>
         <li><a href="#ai" data-v="ai">Solusi AI</a></li>
+        <li><a href="#stack" data-v="stack">Stack</a></li>
         <li><a href="#proyek" data-v="proyek">Proyek</a></li><li><a href="#portofolio" data-v="portofolio">Portofolio</a></li>
         <li><a href="#tentang" data-v="tentang">Tentang</a></li><li><a href="#testimoni" data-v="testimoni">Testimoni</a></li><li><a href="#partnership" data-v="partnership">Jejaring &amp; Kolaborasi</a></li><li><a href="#team" data-v="team">Team</a></li>
         <li><a href="#kontak" data-v="kontak">Kontak</a></li>
@@ -283,6 +299,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
 <span class="tech-logo"><img src="images/stack/postgresql.svg" alt="" aria-hidden="true">PostgreSQL</span>
 <span class="tech-logo cloud-logos"><img src="images/stack/amazonaws.svg" alt="" aria-hidden="true"><img src="images/stack/googlecloud.svg" alt="" aria-hidden="true">AWS &amp; GCP</span>
 </div>
+    <a class="stack-more" href="#stack">Lihat stack lengkap <span aria-hidden="true">→</span></a>
     <div class="home-projects" aria-label="Sorotan proyek"><h2>Beberapa proyek pilihan</h2><div class="home-project-track"><a class="home-project" href="#portofolio"><b>E-Commerce B2B Platform</b><span>React · Node.js · PostgreSQL</span></a><a class="home-project" href="#portofolio"><b>Fitness Tracker App</b><span>React Native · Firebase</span></a><a class="home-project" href="#portofolio"><b>Analytics Dashboard</b><span>React · TypeScript · Chart.js</span></a><a class="home-project" href="#portofolio"><b>Breathsafe</b><span>PWA · JavaScript · Air-quality API</span></a><a class="home-project" href="#portofolio"><b>E-Commerce B2B Platform</b><span>React · Node.js · PostgreSQL</span></a><a class="home-project" href="#portofolio"><b>Fitness Tracker App</b><span>React Native · Firebase</span></a><a class="home-project" href="#portofolio"><b>Analytics Dashboard</b><span>React · TypeScript · Chart.js</span></a><a class="home-project" href="#portofolio"><b>Breathsafe</b><span>PWA · JavaScript · Air-quality API</span></a></div></div><div class="home-visual"><a href="#portofolio"><img src="images/bumindo-page.webp" alt="Screenshot halaman Bumindo Group" loading="lazy"><span>Bumindo Group - otomotif</span></a><a href="#portofolio"><img src="images/satu-langkah-page.webp" alt="Screenshot halaman Satu Langkah" loading="lazy"><span>Satu Langkah - volunteer</span></a></div>
 <div class="num four">
       <div><strong data-n="40" data-s="+">0</strong><p>Proyek selesai</p></div>
@@ -359,6 +376,150 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
       <div class="stack" style="margin-top:1rem!important;border:0;padding:0"><span>On-premise</span><span>Enkripsi</span><span>Audit log</span><span>Kepatuhan UU PDP</span></div></div>
     </div>
     <div class="row"><a class="btn fill" href="#kontak">Bahas ide AI Anda</a></div>
+  </div>
+</section>
+
+<!-- STACK -->
+<section class="view" id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <h2 id="stack-title">Stack</h2>
+    <p class="lead">Teknologi yang digunakan dalam proyek Zyntax dan peran masing-masing dalam pengembangan aplikasi.</p>
+    <div id="stack-filters" class="chips" role="group" aria-label="Filter teknologi menurut kategori">
+      <button type="button" data-stack-filter="all" aria-controls="stack-groups" aria-pressed="true" class="on">Semua</button>
+      <button type="button" data-stack-filter="frontend" aria-controls="stack-groups" aria-pressed="false">Front End</button>
+      <button type="button" data-stack-filter="backend" aria-controls="stack-groups" aria-pressed="false">Back End</button>
+      <button type="button" data-stack-filter="devops" aria-controls="stack-groups" aria-pressed="false">DevOps</button>
+      <button type="button" data-stack-filter="version-control" aria-controls="stack-groups" aria-pressed="false">Version Control</button>
+      <button type="button" data-stack-filter="database" aria-controls="stack-groups" aria-pressed="false">Database</button>
+    </div>
+    <div id="stack-groups" class="stack-groups">
+      <section class="stack-group" data-category="frontend" aria-labelledby="stack-frontend-title">
+        <h3 id="stack-frontend-title">Front End</h3>
+        <p>Teknologi untuk membangun antarmuka web dan aplikasi mobile.</p>
+        <ul class="stack-tools">
+          <li>
+            <img src="images/stack/react.svg" class="stack-logo-dark" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>React</h4><p>Menyusun antarmuka dari komponen yang dapat dipakai ulang, seperti pada proyek Satu Langkah.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/nextdotjs.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Next.js</h4><p>Mengatur rute halaman React dan menyiapkan HTML di server sebelum dikirim ke browser.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/typescript.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>TypeScript</h4><p>Memeriksa tipe data pada komponen dan respons API selama pengembangan.</p></div>
+          </li>
+          <li>
+            <img src="html5.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>HTML</h4><p>Memberi struktur pada judul, navigasi, formulir, dan isi halaman web.</p></div>
+          </li>
+          <li>
+            <img src="css.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>CSS</h4><p>Mengatur tata letak, warna, dan tipografi agar halaman menyesuaikan ukuran layar.</p></div>
+          </li>
+          <li>
+            <img src="javascript.svg" class="stack-logo-dark" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>JavaScript</h4><p>Menangani interaksi di browser, seperti membuka menu, memfilter proyek, dan memvalidasi formulir.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/tailwindcss.svg" class="stack-logo-dark" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Tailwind CSS</h4><p>Menyusun tampilan responsif dengan kelas utilitas untuk jarak, ukuran, dan tata letak.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/chartdotjs.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Chart.js</h4><p>Menyajikan tren data sebagai grafik, seperti pada proyek Analytics Dashboard.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/react.svg" class="stack-logo-dark" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>React Native</h4><p>Membangun antarmuka aplikasi Android dan iOS dengan komponen React.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/flutter.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Flutter</h4><p>Membuat tampilan aplikasi mobile lintas platform dengan widget yang ditulis dalam Dart.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/tensorflow.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>TensorFlow.js</h4><p>Menjalankan model pembelajaran mesin di browser untuk memproses masukan pengguna.</p></div>
+          </li>
+        </ul>
+      </section>
+      <section class="stack-group" data-category="backend" aria-labelledby="stack-backend-title">
+        <h3 id="stack-backend-title">Back End</h3>
+        <p>Layanan di balik antarmuka yang menerima permintaan, mengolah data, dan menjalankan fitur AI.</p>
+        <ul class="stack-tools">
+          <li>
+            <img src="images/stack/nodedotjs.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Node.js</h4><p>Menjalankan JavaScript di server untuk menangani permintaan API dari aplikasi.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/python.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Python</h4><p>Mengolah data dan menghubungkan model AI dengan layanan aplikasi.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/pytorch.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>PyTorch</h4><p>Melatih model pembelajaran mesin dan menjalankannya untuk menghasilkan prediksi.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/firebase.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Firebase</h4><p>Menyediakan layanan backend untuk aplikasi mobile, termasuk autentikasi dan sinkronisasi data.</p></div>
+          </li>
+        </ul>
+      </section>
+      <section class="stack-group" data-category="devops" aria-labelledby="stack-devops-title">
+        <h3 id="stack-devops-title">DevOps</h3>
+        <p>Alat dan layanan untuk mengemas aplikasi, menyiapkan infrastruktur, dan menerbitkan versi baru.</p>
+        <ul class="stack-tools">
+          <li>
+            <img src="images/stack/docker.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Docker</h4><p>Mengemas aplikasi dan dependensinya menjadi kontainer yang bisa dijalankan di server.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/amazonaws.svg" class="stack-logo-dark" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>AWS</h4><p>Menyediakan infrastruktur komputasi dan penyimpanan di Amazon Web Services.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/googlecloud.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Google Cloud</h4><p>Menyediakan layanan terkelola untuk menjalankan aplikasi dan memproses data di cloud.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/vercel.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Vercel</h4><p>Membangun dan menerbitkan aplikasi web dari perubahan kode di repositori Git.</p></div>
+          </li>
+          <li>
+            <img src="netlify.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Netlify</h4><p>Menerbitkan situs statis dan membuat pratinjau perubahan sebelum rilis.</p></div>
+          </li>
+        </ul>
+      </section>
+      <section class="stack-group" data-category="version-control" aria-labelledby="stack-version-control-title">
+        <h3 id="stack-version-control-title">Version Control</h3>
+        <p>Alat untuk mengikuti riwayat kode dan meninjau perubahan bersama tim.</p>
+        <ul class="stack-tools">
+          <li>
+            <img src="images/stack/git.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Git</h4><p>Mencatat riwayat perubahan dalam commit dan memisahkan pengerjaan fitur melalui branch.</p></div>
+          </li>
+          <li>
+            <img src="github.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>GitHub</h4><p>Menyimpan repositori Git dan memfasilitasi peninjauan kode melalui pull request.</p></div>
+          </li>
+        </ul>
+      </section>
+      <section class="stack-group" data-category="database" aria-labelledby="stack-database-title">
+        <h3 id="stack-database-title">Database</h3>
+        <p>Teknologi untuk menyimpan, menghubungkan, dan mengambil kembali data aplikasi.</p>
+        <ul class="stack-tools">
+          <li>
+            <img src="images/stack/postgresql.svg" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>PostgreSQL</h4><p>Menyimpan data dalam tabel relasional dan menjaga konsistensinya melalui transaksi SQL.</p></div>
+          </li>
+          <li>
+            <img src="images/stack/supabase.svg" class="stack-logo-dark" alt="" width="44" height="44" loading="lazy" decoding="async">
+            <div><h4>Supabase</h4><p>Menyediakan PostgreSQL terkelola beserta API untuk membaca dan memperbarui data aplikasi.</p></div>
+          </li>
+        </ul>
+      </section>
+    </div>
   </div>
 </section>
 
@@ -512,7 +673,7 @@ function answerZyntax(q){const t=q.toLowerCase().trim();const rules=[
 [/durasi|berapa lama|timeline|minggu|kapan selesai/,'Durasi proyek bergantung pada ruang lingkup. Aplikasi sederhana biasanya sekitar 4–8 minggu; proyek lebih besar dikerjakan bertahap setelah kebutuhan dibahas.'],
 [/layanan|jasa|bisa buat|mengerjakan|software/,'Zyntax menyediakan pengembangan aplikasi web dan mobile, software kustom, integrasi cloud, UI/UX, QA, dan perawatan sistem. Detailnya ada di halaman Layanan.'],
 [/ai|chatbot|otomasi|machine learning|computer vision|rag/,'Untuk solusi AI, Zyntax mengerjakan chatbot berbasis knowledge base (RAG), computer vision, prediksi, dan otomasi. Ceritakan proses yang ingin Anda bantu otomatisasi agar bisa direkomendasikan pendekatannya.'],
-[/stack|teknologi|tech/,'Stack proyek terlihat pada setiap kartu Portofolio. Contohnya React, Node.js, PostgreSQL, React Native, Firebase, TypeScript, Chart.js, dan JavaScript.'],
+[/stack|teknologi|tech/,'Buka menu Stack untuk melihat teknologi Front End, Back End, DevOps, Version Control, dan Database. Kartu di Portofolio menampilkan teknologi yang digunakan pada masing-masing proyek.'],
 [/portofolio|proyek|project/,'Proyek yang ditampilkan: Bumindo Group, Satu Langkah, E-Commerce B2B Platform, Fitness Tracker App, Analytics Dashboard, dan Breathsafe. Buka halaman Portofolio untuk melihat gambar, deskripsi, dan stack tiap proyek.'],
 [/tema|gelap|terang|dark mode|light mode/,'Tema website bisa diubah dengan tombol 💡 di bagian navigasi. Pilihannya tema gelap dan terang.'],
 [/formulir|form|kirim pesan/,'Untuk mengirim pesan, buka halaman Kontak, isi nama, email, topik, dan pesan, lalu tekan Kirim pesan. Anda juga bisa menghubungi zyntax2026@gmail.com.'],
@@ -543,7 +704,24 @@ ai:'<svg viewBox="0 0 200 110"><g stroke="#3a2a55"><path d="M30 25L100 55M30 55L
 mobile:'<svg viewBox="0 0 200 110"><rect x="72" y="4" width="56" height="102" rx="10" fill="#0d0b11" stroke="#8227ff"/><g fill="#b385ff"><rect class="bar" x="82" y="20" width="36" height="16" rx="3"/><rect class="bar" x="82" y="44" width="36" height="16" rx="3" fill="#8227ff"/><rect class="bar" x="82" y="68" width="36" height="16" rx="3"/></g></svg>'};
 document.querySelectorAll('.th').forEach(e=>e.innerHTML=TH[e.dataset.t]);
 (()=>{const n=document.getElementById('netpic'),L=[[60,130,200],[40,100,160,220],[90,170]],X=[60,200,340];let a='',b='';L.forEach((l,i)=>l.forEach((y,j)=>{if(L[i+1])L[i+1].forEach(y2=>a+=`<path d="M${X[i]} ${y}L${X[i+1]} ${y2}" stroke="#3a2a55"/>`);b+=`<circle class="nd" style="animation-delay:${(i*4+j)*.2}s" cx="${X[i]}" cy="${y}" r="10"/>`}));n.innerHTML=a+b})();
-document.querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.chips button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pj').forEach(p=>{const ok=b.dataset.f==='all'||p.dataset.c===b.dataset.f;p.hidden=!ok;if(ok){p.style.animation='none';p.offsetWidth;p.style.animation=''}})});
+const projectFilters=document.querySelectorAll('#proyek .chips button');
+projectFilters.forEach(b=>b.onclick=()=>{projectFilters.forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('.pj').forEach(p=>{const ok=b.dataset.f==='all'||p.dataset.c===b.dataset.f;p.hidden=!ok;if(ok){p.style.animation='none';p.offsetWidth;p.style.animation=''}})});
+
+const stackFilters = document.querySelectorAll('#stack-filters button');
+const stackGroups = document.querySelectorAll('#stack-groups .stack-group');
+for (const button of stackFilters) {
+  button.addEventListener('click', () => {
+    const category = button.dataset.stackFilter;
+    for (const option of stackFilters) {
+      const selected = option === button;
+      option.classList.toggle('on', selected);
+      option.setAttribute('aria-pressed', String(selected));
+    }
+    for (const group of stackGroups) {
+      group.hidden = category !== 'all' && group.dataset.category !== category;
+    }
+  });
+}
 </script>
 </body>
 </html>
