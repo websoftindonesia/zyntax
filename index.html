@@ -128,12 +128,12 @@ nav ul{flex-direction:column}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.trace path{stroke-dashoffset:0}.trace circle{opacity:1}}
 
 /* welcome */
-#welcome{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;cursor:pointer;animation:wipe 5.2s 2.4s cubic-bezier(.7,0,.3,1) forwards}
+#welcome{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center;cursor:pointer;animation:wipe 5s 5s cubic-bezier(.45,0,.55,1) forwards}
 #welcome.done{display:none}
-.wm{font-family:var(--disp);font-weight:600;font-size:clamp(1.8rem,6vw,3rem);text-align:center;animation:fade 2.8s .25s both}
+.wm{font-family:var(--disp);font-weight:600;font-size:clamp(1.8rem,6vw,3rem);text-align:center;}
 .wm b{color:var(--pur);font-weight:inherit}
 .wm small{display:block;font:500 .85rem var(--body);color:var(--mut);margin-top:.7rem;letter-spacing:.08em}
-#welcome .z{position:absolute;top:50%;left:-20%;width:160px;height:160px;overflow:hidden;transform:translate(-50%,-50%);filter:drop-shadow(0 0 22px var(--pur));animation:sweep 5.2s 2.4s cubic-bezier(.7,0,.3,1) forwards}
+#welcome .z{position:absolute;top:50%;left:-20%;width:160px;height:160px;overflow:hidden;transform:translate(-50%,-50%);filter:drop-shadow(0 0 22px var(--pur));animation:sweep 5s 5s cubic-bezier(.45,0,.55,1) forwards}
 #welcome .z img{position:absolute;width:334px;max-width:none;left:-87px;top:-52px}
 @keyframes sweep{to{left:120%}}
 @keyframes wipe{from{clip-path:inset(0 0 0 -20%)}to{clip-path:inset(0 0 0 120%)}}
@@ -244,9 +244,52 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
 /* Clear question and answer sequence in the chatbot */
 #chatlog{display:flex;flex-direction:column;align-items:stretch;gap:.25rem;scroll-behavior:smooth}#chatlog .chat-user,#chatlog .chat-assistant{display:block;width:fit-content;max-width:min(92%,34rem);padding:.55rem .8rem;border-radius:12px;line-height:1.55;overflow-wrap:anywhere}#chatlog .chat-user{align-self:flex-end;margin:.2rem 0 .2rem auto;border-bottom-right-radius:4px}#chatlog .chat-assistant{align-self:flex-start;margin:.2rem auto .2rem 0;border-bottom-left-radius:4px}#chat-close{align-self:flex-end;float:none;background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--fg);font:500 .82rem var(--body);padding:.3rem .8rem;cursor:pointer}#chat-close:hover{border-color:var(--pur);color:var(--pur2)}@media(max-width:520px){#chatbox{right:10px!important;bottom:76px!important;width:calc(100vw - 20px)!important;height:min(72dvh,520px)!important;padding:12px!important}#chatlog .chat-user,#chatlog .chat-assistant{max-width:95%;font-size:.94rem}}
 </style>
+<style id="motion">
+header .bar{animation:none}
+main{overflow-x:clip}
+header{transition:box-shadow .3s}
+header.scrolled{box-shadow:0 8px 28px rgba(130,39,255,.22)}
+header .bar{transition:height .3s}
+header.scrolled .bar{height:58px}
+#progress{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--pur),var(--pur2));transform-origin:left;transform:scaleX(0);z-index:30;pointer-events:none}
+.rv-wait{opacity:0}
+.w{display:inline-block}
+.art img{animation:floaty 6s ease-in-out infinite}
+.tech-logo{animation:floaty 4s ease-in-out infinite}
+.tech-logo:nth-child(2n){animation-delay:-1.3s}
+.tech-logo:nth-child(3n){animation-delay:-2.6s}
+@keyframes floaty{50%{translate:0 -7px}}
+.btn{position:relative;overflow:hidden}
+.btn::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transition:left .5s}
+.btn:hover::after,.btn:focus-visible::after{left:120%}
+.ripple{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none;animation:ripple .6s ease-out forwards}
+@keyframes ripple{to{scale:14;opacity:0}}
+.glow{background-image:radial-gradient(260px circle at var(--x,-300px) var(--y,-300px),rgba(130,39,255,.2),transparent 70%)}
+#chat-open{animation:halo 2.4s ease-out infinite}
+@keyframes halo{0%{box-shadow:0 0 0 0 rgba(130,39,255,.6)}70%,100%{box-shadow:0 0 0 16px rgba(130,39,255,0)}}
+@media(max-width:800px){nav.open li{animation:slide .35s both}nav.open li:nth-child(2n){animation-delay:.06s}nav.open li:nth-child(3n){animation-delay:.12s}.tech-logo{animation-duration:5s}}
+@keyframes slide{from{opacity:0;translate:-20px 0}}
+@media(prefers-reduced-motion:reduce){#progress{display:none}.rv-wait{opacity:1}*,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.ill{margin:2rem 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 0,rgba(130,39,255,.25),transparent 70%)}
+.ill svg{display:block;width:100%;height:auto}
+.ill .flow{stroke-dasharray:10 12;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.ill .bob{animation:bob 3s ease-in-out infinite}
+.ill .bob:nth-of-type(2n){animation-delay:-1.5s}
+@keyframes bob{50%{translate:0 -6px}}
+@media(prefers-reduced-motion:reduce){.ill *{animation:none!important}}
+</style>
+<style>
+.wm i{display:inline-block;font-style:normal;animation:letter 1.6s calc(.3s + var(--n)*.16s) cubic-bezier(.22,1,.36,1) both}
+.wm small{animation:letter 1.8s 1.6s cubic-bezier(.22,1,.36,1) both}
+@keyframes letter{from{opacity:0;translate:0 24px;filter:blur(10px)}}
+@media(prefers-reduced-motion:reduce){.wm i,.wm small{animation:none!important}}
+</style>
 </head>
 <body>
-<div id="welcome" aria-hidden="true"><div class="wm"><b>Z</b>yntax<small>Software &amp; AI Engineering</small></div><div class="z"><img src="logo.png" alt=""></div></div>
+<div id="welcome" aria-hidden="true"><div class="wm"><i style="--n:0"><b>Z</b></i><i style="--n:1">y</i><i style="--n:2">n</i><i style="--n:3">t</i><i style="--n:4">a</i><i style="--n:5">x</i><small>Software &amp; AI Engineering</small></div><div class="z"><img src="logo.png" alt=""></div></div>
 <div id="prog"></div>
 
 <header>
@@ -326,6 +369,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
   <div class="wrap">
     <h2>Layanan pengembangan software</h2>
     <p class="lead">Dari ide sampai rilis dan perawatan, satu tim menangani seluruh siklusnya.</p>
+<figure class="ill"><svg viewBox="0 0 800 300" role="img" aria-label="Ilustrasi aplikasi di laptop dan ponsel"><rect x="150" y="30" width="430" height="230" rx="10" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><rect x="150" y="30" width="430" height="34" rx="10" style="fill:var(--line);stroke:var(--line);stroke-width:2" class=""/><circle cx="172" cy="47" r="5" style="fill:var(--pur2)" class=""/><circle cx="190" cy="47" r="5" style="fill:var(--pur2)" class=""/><circle cx="208" cy="47" r="5" style="fill:var(--pur2)" class=""/><rect x="175" y="85" width="110" height="150" rx="10" style="fill:var(--line);stroke:var(--line);stroke-width:2" class=""/><rect x="305" y="88" width="240" height="12" rx="6" style="fill:var(--pur);stroke:none;stroke-width:2" class=""/><rect x="305" y="120" width="180" height="12" rx="6" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><rect x="305" y="152" width="220" height="12" rx="6" style="fill:var(--pur);stroke:none;stroke-width:2" class=""/><rect x="305" y="184" width="130" height="12" rx="6" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><rect x="305" y="216" width="200" height="12" rx="6" style="fill:var(--pur);stroke:none;stroke-width:2" class=""/><rect x="115" y="260" width="500" height="18" rx="9" style="fill:var(--line);stroke:var(--line);stroke-width:2" class=""/><rect x="600" y="85" width="120" height="200" rx="20" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><rect x="618" y="115" width="84" height="60" rx="8" style="fill:var(--pur);stroke:none;stroke-width:2" class="bob"/><rect x="618" y="190" width="84" height="10" rx="5" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><rect x="618" y="212" width="60" height="10" rx="5" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><rect x="628" y="245" width="64" height="22" rx="11" style="fill:var(--pur2);stroke:none;stroke-width:2" class=""/></svg></figure>
     <div class="rows">
       <article class="item"><div><h3>Aplikasi web</h3><span class="tag">React, Next.js, Node.js</span></div><p>Website perusahaan, dashboard internal, dan portal pelanggan yang cepat, aman, dan mudah dikembangkan.</p></article>
       <article class="item"><div><h3>Aplikasi mobile</h3><span class="tag">Flutter, React Native</span></div><p>Satu basis kode untuk Android dan iOS, dengan notifikasi, pembayaran, dan mode offline.</p></article>
@@ -356,6 +400,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
   <div class="wrap">
     <h2>Solusi AI untuk pekerjaan nyata</h2>
     <p class="lead">Kami merancang, melatih, dan menjalankan model AI yang terhubung langsung ke data dan sistem Anda.</p>
+<figure class="ill"><svg viewBox="0 0 800 300" role="img" aria-label="Ilustrasi jaringan AI yang menghasilkan jawaban"><path d="M110 70L280 45" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 70L280 115" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 70L280 185" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 70L280 255" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 150L280 45" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 150L280 115" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 150L280 185" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 150L280 255" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 230L280 45" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 230L280 115" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 230L280 185" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 230L280 255" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 45L440 100" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 45L440 200" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 115L440 100" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 115L440 200" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 185L440 100" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 185L440 200" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 255L440 100" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M280 255L440 200" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><path d="M110 150L280 115L440 100L560 150" style="fill:none;stroke:var(--pur2);stroke-width:3;stroke-linecap:round" class="flow"/><path d="M110 230L280 185L440 200L560 150" style="fill:none;stroke:var(--pur2);stroke-width:3;stroke-linecap:round" class="flow"/><circle cx="110" cy="70" r="13" style="fill:var(--pur)" class="bob"/><circle cx="110" cy="150" r="13" style="fill:var(--pur)" class="bob"/><circle cx="110" cy="230" r="13" style="fill:var(--pur)" class="bob"/><circle cx="280" cy="45" r="13" style="fill:var(--pur)" class="bob"/><circle cx="280" cy="115" r="13" style="fill:var(--pur)" class="bob"/><circle cx="280" cy="185" r="13" style="fill:var(--pur)" class="bob"/><circle cx="280" cy="255" r="13" style="fill:var(--pur)" class="bob"/><circle cx="440" cy="100" r="13" style="fill:var(--pur)" class="bob"/><circle cx="440" cy="200" r="13" style="fill:var(--pur)" class="bob"/><rect x="560" y="80" width="200" height="140" rx="18" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><rect x="585" y="110" width="150" height="12" rx="6" style="fill:var(--pur2);stroke:none;stroke-width:2" class=""/><rect x="585" y="140" width="120" height="12" rx="6" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><rect x="585" y="170" width="90" height="12" rx="6" style="fill:var(--line);stroke:none;stroke-width:2" class=""/></svg></figure>
     <div class="rows">
       <article class="item"><div><h3>Asisten AI dan chatbot</h3><span class="tag">LLM, RAG</span></div><p>Asisten yang menjawab dari dokumen dan basis pengetahuan perusahaan Anda, untuk layanan pelanggan maupun tim internal.</p></article>
       <article class="item"><div><h3>Computer vision</h3><span class="tag">Deteksi, OCR</span></div><p>Membaca gambar dan video untuk inspeksi kualitas, penghitungan stok, dan ekstraksi data dari dokumen.</p></article>
@@ -538,6 +583,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
   <div class="wrap">
     <h2>Tentang Zyntax</h2>
     <p class="lead">Nama kami berasal dari syntax, aturan yang membuat kode bisa dipahami mesin. Kami percaya software yang baik juga harus bisa dipahami manusia.</p>
+<figure class="ill"><svg viewBox="0 0 800 300" role="img" aria-label="Ilustrasi tim di tengah kota Jakarta"><circle cx="660" cy="70" r="34" style="fill:var(--pur2)" class="bob"/><rect x="60" y="150" width="60" height="110" rx="4" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="74" cy="170" r="4" style="fill:var(--pur)" class=""/><circle cx="92" cy="170" r="4" style="fill:var(--pur)" class=""/><rect x="130" y="90" width="50" height="170" rx="4" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="144" cy="110" r="4" style="fill:var(--pur)" class=""/><circle cx="162" cy="110" r="4" style="fill:var(--pur)" class=""/><rect x="190" y="170" width="80" height="90" rx="4" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="204" cy="190" r="4" style="fill:var(--pur)" class=""/><circle cx="222" cy="190" r="4" style="fill:var(--pur)" class=""/><rect x="520" y="110" width="60" height="150" rx="4" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="534" cy="130" r="4" style="fill:var(--pur)" class=""/><circle cx="552" cy="130" r="4" style="fill:var(--pur)" class=""/><rect x="590" y="160" width="90" height="100" rx="4" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="604" cy="180" r="4" style="fill:var(--pur)" class=""/><circle cx="622" cy="180" r="4" style="fill:var(--pur)" class=""/><rect x="690" y="80" width="55" height="180" rx="4" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="704" cy="100" r="4" style="fill:var(--pur)" class=""/><circle cx="722" cy="100" r="4" style="fill:var(--pur)" class=""/><path d="M400 260L400 80" style="fill:none;stroke:var(--line);stroke-width:3;stroke-linecap:round" class=""/><rect x="385" y="70" width="30" height="18" rx="4" style="fill:var(--pur);stroke:none;stroke-width:2" class=""/><path d="M400 70Q382 40 400 25Q418 40 400 70" style="fill:none;stroke:var(--pur2);stroke-width:3;stroke-linecap:round" class=""/><circle cx="290" cy="190" r="22" style="fill:var(--pur)" class=""/><rect x="254" y="218" width="72" height="50" rx="24" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><circle cx="400" cy="190" r="22" style="fill:var(--pur2)" class=""/><rect x="364" y="218" width="72" height="50" rx="24" style="fill:var(--pur);stroke:none;stroke-width:2" class=""/><circle cx="510" cy="190" r="22" style="fill:var(--pur)" class=""/><rect x="474" y="218" width="72" height="50" rx="24" style="fill:var(--line);stroke:none;stroke-width:2" class=""/><path d="M30 268H770" style="fill:none;stroke:var(--pur);stroke-width:3;stroke-linecap:round" class=""/></svg></figure>
     <div class="split">
       <div>
         <h3>Cara kami bekerja</h3>
@@ -596,6 +642,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}img{max-width:100%}.po
   <div class="wrap">
     <h2>Hubungi kami</h2>
     <p class="lead">Ceritakan kebutuhan Anda. Kami membalas dalam satu hari kerja.</p>
+<figure class="ill"><svg viewBox="0 0 800 300" role="img" aria-label="Ilustrasi pesan yang dikirim"><rect x="90" y="60" width="220" height="90" rx="24" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><circle cx="160" cy="105" r="9" style="fill:var(--pur2)" class="bob"/><circle cx="200" cy="105" r="9" style="fill:var(--pur2)" class="bob"/><circle cx="240" cy="105" r="9" style="fill:var(--pur2)" class="bob"/><path d="M320 130C420 230 470 60 560 130" style="fill:none;stroke:var(--pur2);stroke-width:3;stroke-linecap:round" class="flow"/><rect x="560" y="80" width="170" height="120" rx="14" style="fill:var(--panel);stroke:var(--line);stroke-width:2" class=""/><path d="M562 86L645 150L728 86" style="fill:none;stroke:var(--pur);stroke-width:3;stroke-linecap:round" class=""/><circle cx="728" cy="82" r="18" style="fill:var(--pur)" class="bob"/><rect x="130" y="190" width="150" height="60" rx="20" style="fill:var(--pur);stroke:none;stroke-width:2" class=""/><rect x="155" y="215" width="100" height="10" rx="5" style="fill:var(--fg);stroke:none;stroke-width:2" class=""/></svg></figure>
     <div class="split">
       <form id="f">
         <label>Nama<input name="nama" required maxlength="100" autocomplete="name"></label>
@@ -683,7 +730,7 @@ function answerZyntax(q){const t=q.toLowerCase().trim();const rules=[
 ];for(const [re,a] of rules)if(re.test(t))return a;return 'Maaf, saya belum menangkap maksud pertanyaan itu. Anda bisa bertanya tentang layanan, solusi AI, harga, durasi, portofolio, stack proyek, fitur website, atau kontak Zyntax.'}
 document.getElementById('chatform').onsubmit=e=>{e.preventDefault();const q=e.currentTarget.q.value.trim();if(!q)return;const u=document.createElement('p'),a=document.createElement('p');u.className='chat-user';u.textContent='Anda: '+q;a.className='chat-assistant';a.textContent='Asisten Zyntax: '+answerZyntax(q);log.append(u,a);e.currentTarget.reset();log.scrollTop=log.scrollHeight};
 
-const wel=document.getElementById('welcome');setTimeout(()=>wel.classList.add('done'),7700);wel.onclick=()=>wel.classList.add('done');
+const wel=document.getElementById('welcome');setTimeout(()=>wel.classList.add('done'),10100);wel.onclick=()=>wel.classList.add('done');
 function count(){document.querySelectorAll('.view.on [data-n]').forEach(e=>{const n=+e.dataset.n,s=performance.now();(function u(t){const q=Math.min((t-s)/1400,1);e.textContent=Math.round(n*(1-Math.pow(1-q,3)))+(e.dataset.s||'');if(q<1)requestAnimationFrame(u)})(s)})}
 const pr=document.getElementById('prog');addEventListener('scroll',()=>pr.style.width=scrollY/Math.max(1,document.body.scrollHeight-innerHeight)*100+'%');
 addEventListener('pointermove',e=>{const t=e.target.closest&&e.target.closest('.item,.num div,.pj');if(t){const r=t.getBoundingClientRect();t.style.setProperty('--mx',e.clientX-r.left+'px');t.style.setProperty('--my',e.clientY-r.top+'px')}});
@@ -722,6 +769,38 @@ for (const button of stackFilters) {
     }
   });
 }
+</script>
+<script id="motion-js">
+(()=>{
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bar=document.body.appendChild(document.createElement('div'));bar.id='progress';
+const head=document.querySelector('header');
+const onScroll=()=>{const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`;head.classList.toggle('scrolled',scrollY>30)};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+if(still||!('IntersectionObserver' in window))return;
+const sel='.ill,.view h2,.lead,.item,.steps>div,.val,.num>div,.pj,.portfolio-card,.partner-card,.testimonial-card,.stack-group,.faq details,form>*';
+document.querySelectorAll('.item,.pj,.portfolio-card,.partner-card,.testimonial-card,.num>div').forEach(el=>{el.classList.add('glow');el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();el.style.setProperty('--x',e.clientX-r.left+'px');el.style.setProperty('--y',e.clientY-r.top+'px')});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--x');el.style.removeProperty('--y')})});
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn');if(!b)return;const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='ripple';d.style.left=e.clientX-r.left+'px';d.style.top=e.clientY-r.top+'px';b.append(d);setTimeout(()=>d.remove(),700)});
+const h1=document.querySelector('#beranda h1');
+if(h1&&!h1.children.length)h1.innerHTML=h1.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+const words=[...document.querySelectorAll('#beranda h1 .w')];
+let io;
+function arm(){
+  io&&io.disconnect();
+  io=new IntersectionObserver(list=>{let n=0;list.forEach(({isIntersecting,target})=>{if(!isIntersecting)return;io.unobserve(target);target.classList.remove('rv-wait');
+    const x=innerWidth>800&&target.matches('.item,.val')?-40:0;
+    target.animate([{opacity:0,translate:`${x}px ${x?0:28}px`,scale:.97},{opacity:1,translate:'0 0',scale:1}],{duration:650,delay:Math.min(n++,8)*80,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'})})},{threshold:.08});
+  document.querySelectorAll('.view.on').forEach(v=>v.querySelectorAll(sel).forEach(el=>{el.classList.add('rv-wait');io.observe(el)}));
+}
+function hero(){words.forEach((w,i)=>{w.classList.remove('rv-wait');w.animate([{opacity:0,translate:'0 .7em',rotate:'6deg'},{opacity:1,translate:'0 0',rotate:'0deg'}],{duration:600,delay:i*90,easing:'ease-out',fill:'backwards'})})}
+function start(){arm();hero();addEventListener('hashchange',()=>{arm();if(!location.hash||location.hash==='#beranda')hero()})}
+const wl=document.getElementById('welcome');
+if(wl&&getComputedStyle(wl).display!=='none'){
+  words.forEach(w=>w.classList.add('rv-wait'));
+  let done=false;const go=()=>{if(!done){done=true;start()}};
+  wl.addEventListener('click',go);setTimeout(go,7400);
+}else start();
+})();
 </script>
 </body>
 </html>
