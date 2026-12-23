@@ -214,6 +214,8 @@ nav a{padding:.5rem .7rem}
 .stack-tools img.stack-logo-dark{background:#17212d}
 .stack-tools h4{font-family:var(--disp);font-size:1.05rem;font-weight:600;line-height:1.3}
 .stack-tools p{margin-top:.32rem;font-size:.96rem;line-height:1.5}
+.testimonial-by .avatar.initials{display:grid;place-items:center;background:var(--pur);color:#fff;font-size:1.1rem;font-weight:700}
+.testimonial-card{min-width:0;overflow-wrap:anywhere}
 .testimonial-by{display:flex;align-items:center;gap:.8rem}.testimonial-by .avatar{width:52px;height:52px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--pur);background:var(--panel)}.testimonial-by strong{display:block;color:var(--fg);font-size:.95rem;font-weight:700}.testimonial-by span{font-size:.82rem;color:var(--mut)}
 .partner-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:2rem}.partner-card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}.partner-card:hover{transform:translateY(-4px);border-color:var(--pur)}.plogo{display:grid;place-items:center;height:130px;padding:1.2rem 1.6rem;background:#fff;border-bottom:1px solid var(--line)}.plogo img{height:76px;width:auto;max-width:100%;object-fit:contain}.plogo b{font:700 1.3rem var(--body);color:#17121f;text-align:center}.pbody{padding:1.1rem 1.2rem 1.3rem}.pbody h3{margin-bottom:.4rem}.pbody p{font-size:.94rem}.pbody a{color:var(--pur2);text-decoration:underline;font-size:.88rem;display:inline-block;margin-top:.6rem}@media(max-width:800px){.partner-grid{grid-template-columns:1fr 1fr}}@media(max-width:520px){.partner-grid{grid-template-columns:1fr}}
 .hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
@@ -814,15 +816,30 @@ if(wl&&getComputedStyle(wl).display!=='none'){
       if (!response.ok) return;
       const {testimonials} = await response.json();
       if (!Array.isArray(testimonials)) return;
-      const cards = testimonials.map(({nama, testimoni}) => {
+      const cards = testimonials.filter(({nama,testimoni}) =>
+        !(nama.trim() === 'Muhammad Fawwaz Rayyan Khalish' && testimoni.trim() === 'const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw5y0tNy4SZqxHTKjR6QLqA9RzS-uUfaTvHmkBVQEfBnyCRrKZWWx0BF9zhSGqCJjqOcw/exec";')
+      ).map(({nama, testimoni}) => {
         const card = document.createElement('article');
         card.className = 'testimonial-card';
         card.dataset.submitted = '';
         const quote = document.createElement('blockquote');
         quote.textContent = testimoni;
-        const by = document.createElement('strong');
-        by.textContent = nama;
-        card.append(quote, by);
+        const mark = document.createElement('span');
+        mark.className = 'testimonial-mark';
+        mark.setAttribute('aria-hidden','true');
+        mark.textContent = '\u201c';
+        const by = document.createElement('div');
+        by.className = 'testimonial-by';
+        const words = nama.trim().split(/\s+/u);
+        const letters = words.length > 1 ? [words[0], words[words.length-1]] : words;
+        const avatar = document.createElement('span');
+        avatar.className = 'avatar initials';
+        avatar.setAttribute('aria-hidden','true');
+        avatar.textContent = letters.map(word => Array.from(word)[0]).join('').toLocaleUpperCase('id');
+        const author = document.createElement('strong');
+        author.textContent = nama;
+        by.append(avatar, author);
+        card.append(mark, quote, by);
         return card;
       });
       grid.querySelectorAll('[data-submitted]').forEach(card => card.remove());
