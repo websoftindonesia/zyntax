@@ -802,5 +802,39 @@ if(wl&&getComputedStyle(wl).display!=='none'){
 }else start();
 })();
 </script>
+<script>
+(() => {
+  const grid = document.querySelector('#testimoni .testimonial-grid');
+  let busy = false;
+  async function refresh() {
+    if (busy || document.hidden || location.hash !== '#testimoni') return;
+    busy = true;
+    try {
+      const response = await fetch('https://script.google.com/macros/s/AKfycbxdLMjhjatoVwREkqitPwME1k5edSJ0TF3jTvW0d2isQRnB-WAF0BRDr3qrUTR-y1D7Kg/exec', {cache:'no-store', signal:AbortSignal.timeout(15000)});
+      if (!response.ok) return;
+      const {testimonials} = await response.json();
+      if (!Array.isArray(testimonials)) return;
+      const cards = testimonials.map(({nama, testimoni}) => {
+        const card = document.createElement('article');
+        card.className = 'testimonial-card';
+        card.dataset.submitted = '';
+        const quote = document.createElement('blockquote');
+        quote.textContent = testimoni;
+        const by = document.createElement('strong');
+        by.textContent = nama;
+        card.append(quote, by);
+        return card;
+      });
+      grid.querySelectorAll('[data-submitted]').forEach(card => card.remove());
+      grid.prepend(...cards);
+    } catch { /* Kartu yang sudah tampil tetap tersedia saat koneksi terputus. */ }
+    finally { busy = false; }
+  }
+  addEventListener('hashchange', refresh);
+  document.addEventListener('visibilitychange', refresh);
+  setInterval(refresh, 15000);
+  refresh();
+})();
+</script>
 </body>
 </html>
